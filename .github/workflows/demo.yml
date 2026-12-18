@@ -1,0 +1,22 @@
+name: GitHub Actions Demo
+
+on: push
+
+jobs:
+  Explore-GitHub-Actions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print triggering event
+        run: echo "The job was triggered by ${{ github.event_name }}"
+
+      - name: Print operating system
+        run: echo "Running on ${{ runner.os }}"
+
+      - name: Print branch name
+        run: echo "Branch is ${{ github.ref }}"
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: List files
+        run: ls ${{ github.workspace }}
